@@ -94,7 +94,8 @@ public class ServerSwitchManager {
      */
     @Subscribe
     public void onJoin(PostLoginEvent e) {
-        if (e.getPlayer().getProtocolVersion().lessThan(ProtocolVersion.MINECRAFT_1_20_5)) {
+        // Remove cuz kicks on Join with certain custom Clients
+        {
             try {
                 ((ConnectedPlayer) e.getPlayer()).getConnection().getChannel().pipeline().addBefore(
                         "handler", "VelocityScoreboardAPI", new ChannelInjection(e.getPlayer())
@@ -128,9 +129,7 @@ public class ServerSwitchManager {
      */
     @Subscribe
     public void onConfigFinish(@NotNull PlayerFinishConfigurationEvent e) {
-        if (e.player().getProtocolVersion().noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) {
-            ((VelocityScoreboard) VelocityScoreboardManager.getInstance().getProxyScoreboard(e.player())).resend();
-        }
+        // Remove cuz kicks on Join with certain custom Clients
     }
 
     /**
